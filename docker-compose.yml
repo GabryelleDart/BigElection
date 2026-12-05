@@ -1,0 +1,18 @@
+# Uso: docker compose up --build   e abra http://localhost:8000
+# Mudou o backend? docker compose restart
+# Mudou o front? Só recarregar a página (F5).
+
+name: grandes-eleicoes
+
+services:
+  simulacao:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app/backend:ro
+      - ./frontend:/app/frontend:ro
+    environment:
+      TOTAL_NOS: "30"
+      PROPORCAO: "0.1666667"
+      LIMITE_CLIENTES: "8"
